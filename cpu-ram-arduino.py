@@ -47,18 +47,44 @@ try:
     time.sleep(2)
 
     print("Arduino connected.")
-    print("Monitoring CPU and RAM...")
+    print("Monitoring CPU, RAM and network...")
+
+    last_net = psutil.net_io_counters()
+    last_time = time.time()
 
     while True:
         cpu = psutil.cpu_percent(interval=POLL_INTERVAL)
         ram = psutil.virtual_memory().percent
 
-        data = f"{cpu:.1f},{ram:.1f}\n"
+        current_net = psutil.net_io_counters()
+        current_time = time.time()
+
+        elapsed = current_time - last_time
+
+        upload_mbps = (
+            (current_net.bytes_sent - last_net.bytes_sent)
+            * 8 / elapsed / 1_000_000
+        )
+
+        download_mbps = (
+            (current_net.bytes_recv - last_net.bytes_recv)
+            * 8 / elapsed / 1_000_000
+        )
+
+        data = f"{cpu:.1f},{ram:.1f},{upload_mbps:.1f},{download_mbps:.1f}\n"
 
         arduino.write(data.encode())
         arduino.flush()
 
-        print(f"CPU: {cpu:5.1f}% | RAM: {ram:5.1f}%")
+        print(
+            f"CPU: {cpu:.1f}% | "
+            f"RAM: {ram:.1f}% | "
+            f"UP: {upload_mbps:.1f} Mb/s | "
+            f"DOWN: {download_mbps:.1f} Mb/s"
+        )
+
+        last_net = current_net
+        last_time = current_time
 
 except KeyboardInterrupt:
     print("\nStopping...")
