@@ -5,6 +5,8 @@ Tested devices: Arduino uno r3.
 
 You will need 2 modules to run this statistic display. And you can download them by doing "pip install psutil pyserial"
 
+Using LED display 16x9
+
 Made by using:
 
 1 VSS ->	GND
