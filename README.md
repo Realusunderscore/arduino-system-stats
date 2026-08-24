@@ -7,7 +7,7 @@ You will need 2 modules to run this statistic display. And you can download them
 
 Using LED display 16x2
 
-Made by using:
+# Made by using this wire layout.
 
 1 VSS ->	GND
 2 VDD	-> 5V
