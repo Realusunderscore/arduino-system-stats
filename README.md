@@ -22,3 +22,6 @@ Using LED display 16x2
 14 D7	-> Arduino pin 6
 15 LED+	5V through resistor
 16 LED−	GND through resistor
+
+# This program is not updated often.
+i don't update this program very much. but that's because i do all sorts of stuff. that isint primarily coding and experimenting. 
